@@ -5,7 +5,7 @@
         {{{ Button content="Добавить чат" fullWidth="true" onClick=onAddChat }}}
 
         {{#each chats}}
-            {{{ Message id=id avatar=avatar name=title message=last_message.content date=last_message.time notificationCount=unread_count }}}
+            {{{ Message id=id avatar=avatar name=title message=last_message.content date=(messageTime last_message.time) notificationCount=unread_count }}}
         {{/each}}
     {{/ chatPanel }}
 

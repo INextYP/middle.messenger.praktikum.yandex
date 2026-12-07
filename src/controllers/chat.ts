@@ -56,7 +56,7 @@ export class ChatController {
 
         const chat = newChatsArray.find((chat) => chat.id == chatId)
 
-        if (chat && newMessagesArray.length) {
+        if (chat && chat.last_message && newMessagesArray.length) {
             const lastMessage = newMessagesArray[newMessagesArray.length - 1]
             chat.last_message.time = lastMessage.time
             chat.last_message.content = lastMessage.content

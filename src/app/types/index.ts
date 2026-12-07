@@ -76,7 +76,7 @@ export interface Chat {
         user: User
         time: string
         content: string
-    }
+    } | null
 }
 
 export interface CreateChatDto extends Pick<Chat, 'title'> {}

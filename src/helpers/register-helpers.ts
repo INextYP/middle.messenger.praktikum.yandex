@@ -16,4 +16,17 @@ export function registerHelpers() {
     Handlebars.registerHelper('not', function (value) {
         return !value
     })
+
+    Handlebars.registerHelper('messageTime', function (value) {
+        const date = new Date(value)
+
+        if (Number.isNaN(date.getTime())) {
+            return value
+        }
+
+        return date.toLocaleTimeString('ru-RU', {
+            hour: '2-digit',
+            minute: '2-digit',
+        })
+    })
 }

@@ -1,28 +1,88 @@
-# Chat-app（⚡️）
+# Мессенджер
 
-![Vite](https://img.shields.io/badge/Vite-4B4B4B?style=for-the-badge&logo=vite&logoColor=646CFF)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Handlebars](https://img.shields.io/badge/Handlebars.js-f0772b?style=for-the-badge&logo=handlebarsdotjs&logoColor=white)
+Одностраничное приложение для обмена сообщениями на TypeScript — без React, Vue
+и других UI-фреймворков. Компонентный слой, роутер, HTTP-транспорт и работа с
+WebSocket написаны вручную, чтобы разобраться, как всё это устроено внутри.
 
-[![Tests](https://github.com/INextYP/middle.messenger.praktikum.yandex/actions/workflows/tests.yml/badge.svg)](https://github.com/INextYP/middle.messenger.praktikum.yandex/actions/workflows/tests.yml)
-[![Netlify Status](https://api.netlify.com/api/v1/badges/6eb16035-15de-48f5-931f-4375f9ad918b/deploy-status)](https://app.netlify.com/sites/lambent-platypus-e784b9/deploys)
+**[Открыть демо](https://inextyp.github.io/middle.messenger.praktikum.yandex/)** ·
+логин `inextyp_demo`, пароль `Demo12345` (можно и зарегистрировать свой аккаунт)
 
-### [Prototype-link](https://www.figma.com/design/Otc0rGaveBSa6XSnfY6qSc/Chat?node-id=0-1&t=C74SNbeaU2JQ77zh-0)
-### [Netlify link](https://deploy--lambent-platypus-e784b9.netlify.app/)
+![Список чатов и переписка](docs/chat.jpg)
 
-## Installation
+## Возможности
+
+- Регистрация, вход и выход, защита приватных страниц.
+- Профиль: изменение данных, загрузка аватара, смена пароля.
+- Список чатов, создание чата, поиск по названию.
+- Добавление и удаление пользователей в чате.
+- Переписка в реальном времени через WebSocket.
+- Валидация форм с понятными сообщениями об ошибках.
+- Роутинг по History API, работает и из подпапки GitHub Pages.
+
+## Стек
+
+TypeScript, Vite, Handlebars, SCSS. Тесты — mocha + chai + sinon на jsdom.
+Линтеры — ESLint, Prettier, Stylelint. CI и деплой — GitHub Actions.
+
+## Запуск
 
 ```bash
 yarn
+yarn dev
 ```
 
-### Available scripts
+Приложение откроется на `http://localhost:3000`. Сборка и локальный просмотр
+собранной версии:
 
 ```bash
-// Develop mode
-yarn dev
-
-// Production mode
-yarn start
+yarn build
+yarn preview
 ```
 
+Бэкенд внешний — учебный API Яндекс Практикума (`ya-praktikum.tech`), свой сервер
+для проекта не нужен.
+
+## Тесты
+
+```bash
+yarn test
+```
+
+13 тестов на сервисы: компонентный слой, роутер, HTTP-транспорт с формированием
+query-строки.
+
+## Деплой
+
+GitHub Pages, workflow `.github/workflows/deploy-pages.yml`: сборка с
+`BASE_PATH=/<репозиторий>/` и копия `index.html` в `404.html` для клиентских
+маршрутов. Для локальной проверки под подпапку:
+
+```bash
+BASE_PATH=/middle.messenger.praktikum.yandex/ yarn build
+```
+
+## Архитектура
+
+```
+src/
+  services/     Block, EventBus, Router, Store, HTTP- и WebSocket-транспорт
+  controllers/  бизнес-логика: авторизация, чаты, пользователь
+  pages/        login, register, chat, profile, 404, 500
+  components/   переиспользуемые блоки интерфейса
+  partials/     фрагменты шаблонов
+  helpers/      регистрация хелперов и партиалов, сборка шаблонов
+```
+
+- `services/block.ts` — базовый класс компонента: событийный бус, `setProps` с
+  перерисовкой, монтирование через `renderDOM`.
+- `services/Router.ts` — маршрутизация на History API с учётом базового пути.
+- `services/httpTransport.ts` — обёртка над XHR: методы, заголовки, таймауты,
+  сериализация query-параметров.
+- `services/connect.ts` — HOC, который подписывает компонент на срез стора.
+- `controllers/` — вызовы API и обновление стора; страницы остаются тонкими.
+
+## Ограничения
+
+- Бэкенд учебный и общий: данные видны другим студентам этого API.
+- Нет группировки сообщений по датам и отметок о прочтении.
+- Тестами покрыты сервисы, UI-компоненты проверялись вручную.
